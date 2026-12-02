@@ -8,6 +8,7 @@ import { UsuarioModel } from '../model/usuariomodel';
 })
 export class UsuarioService {
   private URL="http://localhost:8080/api/usuario";
+  private city="https://api-colombia.com/api/v1/Department";
 
   constructor(private http:HttpClient){}
 
@@ -23,8 +24,8 @@ export class UsuarioService {
     return this.http.get<any[]>('https://api-colombia.com/api/v1/Department');
   }
 
-  getCiudades(){
-    return this.http.get<any[]>('https://api-colombia.com/api/v1/City');
+  getCiudades(id:string){
+    return this.http.get<any[]>(`${this.city}/${id}/cities`);
   }
 
   

@@ -11,12 +11,15 @@ import { Department } from '../../model/depto.interface';
 })
 export class UsuarioComponent implements OnInit{
 
-  deptos:Department[]=[];
+ // deptos:Department[]=[];
   departamentos:any[]=[];
   deptosnames:any[]=[];
   ciudades:any[]=[];
   depto:string='';
   ciudad:string='';
+  x?:string=document.getElementById("Departamentos").value;
+  y=document.querySelector(".deptos");
+  
 
   constructor(public chg:ChangeDetectorRef,public usuarioService:UsuarioService){}
 
@@ -24,10 +27,15 @@ export class UsuarioComponent implements OnInit{
     this.load();
   }
   
+
+  lis(){
+    this.y?.addEventListener
+  }
+
   load(){
     this.getDeparatamentos();
-    //this.getCiudades();
-    this.getdeptos();
+    
+    //this.getdeptos();
 
     //console.log(this.departamentos);
 
@@ -41,27 +49,31 @@ export class UsuarioComponent implements OnInit{
         this.deptosnames[i]=this.departamentos[i].name;
        
       }
-      console.log(this.deptosnames)
+      //console.log(this.deptosnames)
       this.chg.detectChanges();
-
+      
     });
+    //this.getCiudades();
   }
   //url='https://api-colombia.com/api/v1/Department/23/cities'
   getCiudades(){
-    this.usuarioService.getCiudades().subscribe(data=>{
+    this.usuarioService.getCiudades(this.depto).subscribe(data=>{
       this.ciudades=data;
 
       console.log(this.ciudades);
+      this.chg.detectChanges();
     })
   }
 
-  getdeptos(){
+
+
+ /*  getdeptos(){
     this.usuarioService.getDepartamentos().subscribe(data=>{
       this.deptos=data;
 
       console.log('departamentos',this.deptos);
     })
-  }
+  } */
 
   /* getCiudades(){
     this.usuarioService.getDepartamentos().subscribe(data=>{
