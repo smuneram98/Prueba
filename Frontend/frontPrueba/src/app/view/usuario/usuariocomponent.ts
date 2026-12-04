@@ -2,10 +2,12 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { UsuarioService } from '../../services/usuarioservice';
 import { CommonModule } from '@angular/common';
 import { Department } from '../../model/depto.interface';
+import { FormsModule } from '@angular/forms';
+import { UsuarioModel } from '../../model/usuariomodel';
 
 @Component({
   selector: 'app-usuario',
-  imports: [CommonModule],
+  imports: [CommonModule,FormsModule],
   templateUrl: './usuariocomponent.html',
   styleUrl: './usuariocomponent.css',
 })
@@ -15,9 +17,13 @@ export class UsuarioComponent implements OnInit{
   departamentos:any[]=[];
   deptosnames:any[]=[];
   ciudades:any[]=[];
+  id:number|null=null;
+  nombre:string='';
+  correo:string='';
   depto:string='';
   ciudad:string='';
-  x?:string=document.getElementById("Departamentos").value;
+  
+  //x?:string=document.getElementById("Departamentos").value;
   y=document.querySelector(".deptos");
   
 
@@ -57,12 +63,24 @@ export class UsuarioComponent implements OnInit{
   }
   //url='https://api-colombia.com/api/v1/Department/23/cities'
   getCiudades(){
+
+    //this.depto=
+
     this.usuarioService.getCiudades(this.depto).subscribe(data=>{
       this.ciudades=data;
 
-      console.log(this.ciudades);
+      //console.log(this.ciudades);
       this.chg.detectChanges();
     })
+  }
+
+  crearUsuario(){
+    let user=new UsuarioModel(this.id,this.nombre,this.correo,this.depto,this.ciudad);
+    
+    console.log(user);
+    /* this.usuarioService.crearUsuario(user).subscribe( 
+      res=>console.log(res)
+    ); */
   }
 
 
