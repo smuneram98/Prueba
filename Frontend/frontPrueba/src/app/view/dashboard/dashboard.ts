@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { UsuarioModel } from '../../model/usuariomodel';
 import { UsuarioService } from '../../services/usuarioservice';
 
@@ -12,7 +12,7 @@ export class Dashboard implements OnInit{
 
   listaUsuarios:UsuarioModel[]=[];
 
-  constructor(public usuarioService:UsuarioService){}
+  constructor(public usuarioService:UsuarioService,public chg:ChangeDetectorRef){}
 
   ngOnInit(): void {
     this.load();
@@ -20,8 +20,11 @@ export class Dashboard implements OnInit{
 
   load(){
     this.usuarioService.getUsuarios().subscribe(data=>{
-      this.listaUsuarios=data
+      this.listaUsuarios=data;
+      console.log(this.listaUsuarios);
+      this.chg.detectChanges();
     });
+    
   }
 
 
