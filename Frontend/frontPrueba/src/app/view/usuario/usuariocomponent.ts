@@ -2,12 +2,12 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { UsuarioService } from '../../services/usuarioservice';
 import { CommonModule } from '@angular/common';
 import { Department } from '../../model/depto.interface';
-import { FormsModule } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { UsuarioModel } from '../../model/usuariomodel';
 
 @Component({
   selector: 'app-usuario',
-  imports: [CommonModule,FormsModule],
+  imports: [CommonModule,FormsModule,ReactiveFormsModule],
   templateUrl: './usuariocomponent.html',
   styleUrl: './usuariocomponent.css',
 })
@@ -23,8 +23,18 @@ export class UsuarioComponent implements OnInit{
   depto:string='';
   ciudad:string='';
   deptoname:string='';
+
+  newUser:UsuarioModel=new UsuarioModel();
+  form:FormGroup;
   
-  constructor(public chg:ChangeDetectorRef,public usuarioService:UsuarioService){}
+  constructor(public chg:ChangeDetectorRef,public usuarioService:UsuarioService){
+    this.form=new FormGroup({
+      nombre:new FormControl(''),
+      correo:new FormControl(''),
+      depto:new FormControl(''),
+      ciudad:new FormControl('')
+    });
+  }
 
   ngOnInit(): void {
     this.load();
@@ -44,7 +54,7 @@ export class UsuarioComponent implements OnInit{
   }
 
   getCiudades(){
-    this.usuarioService.getCiudades(this.depto).subscribe(data=>{
+    this.usuarioService.getCiudades(this.form.value.depto).subscribe(data=>{
       this.ciudades=data;
       this.chg.detectChanges();
     });
@@ -52,19 +62,33 @@ export class UsuarioComponent implements OnInit{
 
   crearUsuario(){
     for(let i=0;i<this.departamentos.length;i++){
-      if(this.departamentos[i].id==parseInt(this.depto)){
+      if(this.departamentos[i].id==parseInt(this.form.value.depto)){
         this.deptoname=this.departamentos[i].name
       } 
     }
 
-    let user=new UsuarioModel(this.id,this.nombre,this.correo,this.deptoname,this.ciudad);
+    this.newUser.id=null;
+    this.newUser.nombre=this.form.value.nombre;
+    this.newUser.correo=this.form.value.correo;
+    this.newUser.departamento=this.deptoname;
+    this.newUser.ciudad=this.form.value.ciudad;
+
+    console.log(this.newUser);
+
+    //let user=new UsuarioModel(this.id,this.form.value.nombre,this.form.value.correo,'this.deptoname',this.form.value.ciudad);
     
-    console.log(user);
-    this.usuarioService.crearUsuario(user).subscribe( 
+    /* let user=new UsuarioModel(this.id,this.nombre,this.correo,this.deptoname,this.ciudad);
+     */
+   // console.log(user);
+    this.usuarioService.crearUsuario(this.newUser).subscribe( 
       res=>console.log(res)
     );
+    this.clearform();
   }
 
+  clearform(){
+    this.form.reset();
+  }
 
 
  /*  getdeptos(){

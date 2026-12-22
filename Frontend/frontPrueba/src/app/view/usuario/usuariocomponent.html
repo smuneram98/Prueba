@@ -1,16 +1,21 @@
 <div class="formulario">
-  <form>
+  <!-- <form> -->
+    <form [formGroup]="form" (ngSubmit)="crearUsuario()">
     <div class="form-group">
       <label for="exampleFormControlInput1">Nombre</label>
-      <input [(ngModel)]="nombre" name="nombre" type="text" class="form-control" id="exampleFormControlInput1" placeholder="Tu nombre">
+      <input  name="nombre" type="text" class="form-control" formControlName="nombre" id="exampleFormControlInput1" placeholder="Tu nombre">
+      <!-- <input [(ngModel)]="nombre" name="nombre" type="text" class="form-control" id="exampleFormControlInput1" placeholder="Tu nombre"> -->
     </div>
     <div class="form-group">
       <label for="exampleFormControlInput1">Email</label>
-      <input [(ngModel)]="correo" name="correo" type="email" class="form-control" id="exampleFormControlInput2" placeholder="name@example.com">
+      <input  name="correo" type="email" class="form-control" formControlName="correo" id="exampleFormControlInput2" placeholder="name@example.com">
     </div>
+     <!--  <input [(ngModel)]="correo" name="correo" type="email" class="form-control" id="exampleFormControlInput2" placeholder="name@example.com">
+    </div> -->
     <div class="form-group">
       <label for="exampleFormControlSelect1">Departamento</label>
-      <select class="form-control" id="Departamentos" (change)="getCiudades()" [(ngModel)]="depto" name="depto">
+      <select class="form-control" id="Departamentos" formControlName="depto" (change)="getCiudades()"  name="depto">
+      <!-- <select class="form-control" id="Departamentos" (change)="getCiudades()" [(ngModel)]="depto" name="depto"> -->
           <option disabled selected value="">Departamentos</option>
           @for (dpto of departamentos; track $index){
             <option value="{{dpto.id}}">{{dpto.name}}</option>
@@ -19,7 +24,8 @@
     </div>
     <div class="form-group">
       <label for="exampleFormControlSelect2">Ciudad</label>
-      <select class="form-control" id="Ciudades" [(ngModel)]="ciudad" name="ciudad">
+      <select class="form-control" id="Ciudades" formControlName="ciudad"  name="ciudad">
+      <!-- <select class="form-control" id="Ciudades" [(ngModel)]="ciudad" name="ciudad"> -->
           <option disabled selected value="">Ciudades</option>
            @for (ciudad of ciudades; track $index){
             <option value="{{ciudad.name}}">{{ciudad.name}}</option>
